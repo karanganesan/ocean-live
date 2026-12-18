@@ -1,0 +1,28 @@
+# x0 upper row, x1 current, x2 lower, x3 output. w4=0 swell, 1 ripples, 2 crest samples.
+# x5 envelope [start x4, delta x4]. s0 time fraction for swell, 255 for crest samples.
+aa0303e9 aa0503ea 4e04041e 4f03f61d 4f00e41f
+1e21901b 1e2b101a 1e24101c 4e04077b 4e04075a 4e04079c
+911f8025 ad4004a0 4e811812 ad400420 4e811813 4e815814
+52800405
+# four sites per iteration
+acc10400 acc10c42 8b050026 ad4014c4
+4e811810 4e831851 4e851895 4e855896
+6e136247 6e152266
+4ea6d4f7 4eb1d618
+# keep the ripple quadrature. otherwise calculate breaking from crest curvature.
+7100049f 54000061 4eb41e99 14000012
+4e33d679 4e39d739 4eb0d739 4eb1d739 4ea7d739 4ea6d739
+4f03f500 6e20de60 4e3bcf20 4ebad400 6e3cdc00 4e3ff400 4ebdf400
+350001e4
+# include the falling envelope of earlier crests at this precise simulation time
+acc10941 4e3ecc41 4e21f419
+# interleave [height, x slope, z slope, breaking]
+4e973a60 4e977a61 4e993b02 4e997b03
+4ec23804 4ec27805 4ec33826 4ec37827 ac811464 ac811c66
+14000006
+# store four unorm8 crest values, rounded down to keep the envelope below its source
+6e3edc00 6ea1b800 4e401800 4e001800 bc004460
+# next site
+4eb31e72 4eb51eb3 4eb61ed4
+110080a5 120028a5 710080bf 54fff921
+7100089f 54000060 3dc00120 3d800060 d65f03c0

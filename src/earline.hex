@@ -1,0 +1,20 @@
+# x0 camera, x1 wave field, x2 dive data, x3 the two four-float ear targets.
+# x4 copy of the listening constants, s0 radius in cells, s1 fractional
+# reduction in delay when immersed. shorten delays by c_air / c_water.
+bd402442 1e2e1003 1f018c43 1e21c062
+2d448484 1e220884 1e230821 2d048484
+# sample the left ear, then the right.
+2d404410 2d404c52 bd400854 bd401855 bd400c56
+1e214017 1e2c1018 1e2a1019 1e2e101a 1e2703fb 52800049
+# world ear positions are offset along the horizontal camera basis
+1f174a00 1f17ce21
+# same wrapped bilinear interpolation and crest displacement as the lens
+1e300007 1e300028 1e254002 1e254023
+1e223800 1e233821 53001ce7 53001d08
+0b082108 0b070108 8b08102b 9140056c
+bd400162 bd401163 bd401184 bd402185
+1e223863 1e2438a5 1f000862 1f0010a4 1e223884 1f010880
+1e390801 1f010000 1e241003 1f03d001
+# immersion, signed clearance, entrained air and time
+1f19e020 1e3b4800 1e3a5800 2d000460 2d015875
+91004063 1e2142f7 71000529 54fffb81 d65f03c0

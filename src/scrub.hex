@@ -1,0 +1,4 @@
+# d0 current seconds, d1 signed horizontal motion, d2 full travel in points
+# or keys. clamp to the closed interval [0,8]. leave the ocean clock alone
+# until the host requests the next frame.
+1e641003 1e621821 1f430020 9e6703e4 1e644800 1e635800 d65f03c0

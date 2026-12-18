@@ -1,0 +1,31 @@
+# immutable vertex grid x0, output row x1, w2 columns, w3 rows, w4 y.
+# x5 projection, x6 water, x7 fine wave field. s0 row spacing.
+# carry a film of the moving surface with the lens as the camera rises.
+2d4c44b0 bd4068b2 bd405cb3 1e200a73 1e220099
+1f134b32 2d5c6cda 1e26901e 1e211000 1f1bc812
+1e3e0a52 1e3e0a31 1e3e0a10 1e241001 1e210b5a
+1e311b54 1e331b55 1e3e0a94
+51000848 51000869 1e220117 1e220138
+4f00e41c 1e2e101d 2a1f03ea
+# bilinear slope of the falling film. wrap the tile at 256.
+1e220156 1f1142c0 1e30000b 1e30024c 1e254002 1e254243
+1e223800 1e233a41 53001d6b 53001d8c
+0b0c218c 0b0b018c 8b0c10ed 914005ae
+ad400da2 3dc005c4 3dc009c5
+4e040400 4e040421 4ea2d463 4ea4d4a5
+4e20cc62 4e20cca4 4ea2d484 4e21cc82
+# thinner patches clear first. deflection scales with local film slope.
+4e0c0443 4e140444 1e271000 1e2c1001 1f000442
+1e3c4842 1e3d5842 1e220863 1e220884
+1f145863 1f156484 1e3c4863 1e3c4884
+# clamp the origin to the final valid quad, including on tiny windows.
+1e375865 1e385886 1e3000ab 1e3000cc 1e2540a5 1e2540c6
+1e253863 1e263884 1e3d5863 1e3d5884
+4e040463 4e040484
+1b022d8d 8b0d140d 8b0215ae
+# bilinear lookup of both vertex vectors in linear light
+ad4005a0 ad4119a5 ad4009c7 ad416dda
+4ea0d4a5 4ea1d4c6 4e23cca0 4e23ccc1
+4ea7d75a 4ea2d77b 4e23cf47 4e23cf62
+4ea0d4e7 4ea1d442 4e24cce0 4e24cc41
+ac810420 1100054a 6b02015f 54fff703 d65f03c0

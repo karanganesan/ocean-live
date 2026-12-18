@@ -1,0 +1,12 @@
+# w0 current step, w1 finest, w2 coarsest, x3 quiet window count.
+# s0 mean / frame budget, s1 95th percentile / frame budget.
+# respond when mean reaches 15/16 or the tail exceeds one display period.
+1e2dd002 1e222000 5400026a 1e2e1002 1e222020 5400020c
+# only try a denser grid below 5/8 average and 13/16 at p95
+6b01001f 54000229 1e2c9002 1e222000 540001cc
+1e2d5002 1e222020 5400016c
+# ten consecutive quiet windows, one step at a time
+b9400064 11000484 b9000064 7100289f 540000e3
+51000400 14000004
+# +54 overload, +60 clear, +64 return
+6b02001f 54000042 11000400 b900007f d65f03c0

@@ -1,0 +1,6 @@
+# signed double time in d0 keeps ripples steady in long sessions in either direction
+# input frequencies are transposed for the column-first FFT
+b9400024 bd400421 2d410c22 91004021 5ac00484
+1e22c042 1e22c063 1f420c02 9e680045 53003ca5 8b050c46
+2d4010c3 1e210863 1e210884 8b040c07 2d0010e3
+71000463 54fffde1 d65f03c0

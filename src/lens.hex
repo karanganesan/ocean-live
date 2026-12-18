@@ -1,0 +1,23 @@
+# x0 extended camera, w1 width, w2 height, w3 sample step, d0 ocean time.
+# x4 lunar atlas, x5 chosen mip pair, x6 celestial parameters.
+# Physical focal length in pixels and its reciprocal. Pixel centers at i + 1/2.
+1e624000 bd005000 1e220023 1e220044 1e220065
+bd405406 1e260886 1e2e1007 1e2618f0 2d0b4006
+1e2338e3 1e2438e4 1e2c1011 1e310a11 1e310863 1e310884
+1e3008a5 2d0c1403 bd006804
+# Camera pitch rotates the image plane. Cache first row and per-pixel changes
+# of down and forward for both ray tracing and camera-dependent sampling.
+2d430801 1f010883 1e300825 1f028486 1e300847 1e2140e7
+2d0d9403 2d0e9c06
+# Wind and eye offset on a 2048 m cloud deck. The camera moves through the
+# world at 0.125 m per grid cell. 256 cells per noise unit, drift 8 m/s.
+1e2a1001 1e210830 1e300a10 1e241011 1e310a31 bd402802 1f10c451 bd007c11
+2d441003 1e210800 1f100063 1e300884 2d101003
+# The two adjacent levels bracket 1.5 times the projected disk diameter.
+# At most five comparisons per frame. Keep the smallest or largest level
+# outside that range, continuously varying the mix in between.
+bd410cc0 bd405801 1e210800 1e231001 1e210800 52801006
+53017cc7 1e2200e1 710020df 540000e0 1e212000 540000aa
+1b067cc8 8b080884 2a0703e6 17fffff7
+1e211800 1e2e1001 1e213800 1e2703e2 1e215800 1e224800
+f90000a4 b90008a6 bd000ca0 d65f03c0

@@ -1,0 +1,31 @@
+# x0 camera, x1 65536 cos/sin pairs; s0..s6 orbit xy, pan xy, dolly, eye, viewport height
+# heading in turns, normalized to the height of the content view
+bd402c10 1e261a11 2d48cc12
+1f114812 1f114c33
+1e301a54 1e254294 1f10ca92
+2d465814 1e344a73 1e365a73 2d08cc12
+# heading and elevation from adjacent unit-circle values
+1e300244 1e300265 1e220094 1e2200b5
+1e343a52 1e353a73 53003c84 11000486 53003cc6
+# Tilt can cross the horizon. Wrap BOTH pitch indices at the table seam.
+fc647830 fc667831 53003ca5 110004a7 53003ce7 fc65783e fc67783f
+0eb0d631 0ebed7ff 0e040652 0e040673
+0e32ce30 0e33cffe
+fd000010 fd000c1e 4e0c0611 4e0c07d6
+1e3e1ac0 bd001000
+# multiplicative dolly and perspective pan
+bd401414 1e2e1015 1e242aa4 1e240a94
+2d476017 1e374a94 1e385a94
+bd404017 1e3708a5 bd404c19
+# z = requested magnification. focal length f=(1+z)/2 in frame heights.
+# radius = home radius * f/z. Pan per pixel = radius / (f * viewport).
+bd001414 1e2c101a 1e352a9b 1e3a0b7b bd00541b
+1e3418a5 1e2618b4 1e3b08a5 1e3608b8
+# Ease into the minimum eye height over four grid cells. Looking up remains
+# possible, without passing through the sea or changing focal length.
+1e20101c 1e301017 1e393b1a 1e374b5a 1e3c5b5b 1e3c2b7b
+1e3b0b7b 1e281017 1f17677b 1e3c3b5a 1e2703f7 1e374b5a 1e3a2b78
+1e2508ba 1f18eb1a 1e21c345 bd002818
+2d414800 1e340842 1e340863
+1f100040 1f110060 1f11c852 1f104872 2d014800
+1f058220 1f05ca12 2d044800 d65f03c0

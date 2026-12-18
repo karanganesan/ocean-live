@@ -1,0 +1,142 @@
+# x0 swell, x1 vertex row, w2 width, w3 y, x4 scene light, x5 ripple
+# field, x6 camera, x7 crossing and optical constants. x15 saves the link.
+14000031
+# +04 bilinear height, slope and crest coverage on the wrapped 257² grid
+1e30000b 1e30002c 1e254002 1e254023
+1e223800 1e233821 53001d6b 53001d8c
+0b0c218c 0b0b018c 8b0c110d 914005ae
+ad400da2 3dc005c4 3dc009c5
+4e040400 4e040421 4ea2d463 4ea4d4a5
+4e20cc62 4e20cca4 4ea2d484 4e21cc82 d65f03c0
+# +64 identical wave displacement to draw.hex, in 1/8 metre cells
+1e30000b 1e30002c 1e254002 1e254023
+1e223800 1e233821 53001d6b 53001d8c
+0b0c216c 914d1c0d 8b0c0dad 912001ae 2d400da2 2d4015c4
+1f000862 1f0010a4 1e223884 1f010880
+1e2a1001 1e200821 1f010000 1e241001 1e210800 d65f03c0
+# +c4 cache the vertical and forward ray components per scanline
+aa1e03ef 2a1f03e9 b94030f0 1e2e101f 4f00e41d 1e24101e
+1e220064 2d4d84c0 2d4e8cc2 1f010091 1f030883
+1e214231 1e260231 1e260063
+# pixel-centred perspective ray
+1e220120 2d4c08c1 1f020400 2d4008c1 1e270063
+1e230844 1f011012 1e230833 1f02cc13 1e270231
+1e2043f0 71000a1f 540002c0
+# For a partially immersed lens, project each ray through a near plane.
+# Compare that point against a second sample of the actual wave.
+1e20d014 2d4004e0 1f120280 1f130681 97ffffc9
+bd4020e1 1e213800 1e2f1002 1e225800 1e214042 1e224800
+bd4028e1 1e213800 1f118280 1e235001 1e2c1002
+1f010810 1e3d4a10 1e3f5a10 1e202208 5400154d
+# unit direction. s17 up, s18 right, s19 forward in world space
+1e320a40 1f130260 1f110220 1e21c000 1e201be0
+1e200a31 1e200a52 1e200a73
+# start with the radiance seen along an unbounded path through water
+3dc010fc 3dc014e3 1e2d1001 1e2c1002 1f010a20
+1e3d4800 1e200800 4e040400 4e20cc7c
+# no air boundary visible along a descending ray
+1400009d 1e202220 5400102d
+# march up to the first underside of a wave. never step behind the lens
+bd402cf5 1e2142b5 1e3e3ab4 1e3d4a94 1e311a94
+1e2b1016 1e362a36 1e361bf6 5280030a
+1e204297 1e2042b8
+# trace
+2d4004e0 1f120280 1f130681 97ffff96
+1e352800 1f118280 1e202008 5400014d
+1e204297 1e204018 1e360800 1e281001 1e214800
+1e202a94 7100054a 54fffe21 14000005
+# at grazing incidence use the last sample if no bracket was found,
+# so the fixed march budget leaves no dark seams in the underside.
+# secant within the bracket
+1e203b01 1e211b01 1e373a94 1f015e94
+2d4068f9 1f126699 1f136a9a
+1e204320 1e204341 aa0003e8 97ffff66
+4e0c0455 4e140456 4e1c0457
+1e221003 1e222842 1e222863 1e230ab5 1e230ad6
+# add wind ripples, attenuating the fine slopes along longer paths
+1e3e0b20 1e3e0b41 1e261003 1f0302a0 1f0306c1
+aa0503e8 97ffff57
+4e0c0443 4e140444 1e261005 1e252a86 1e2508a5
+1e2618a5 1f055475 1f055896
+# incidence measured against the upward wave normal
+1f157ea0 1f1602c0 1e21c000 1e201bf8
+1f154645 1f161665 1e3808a5 1e3d48a5 1e3f58a5
+# refraction out of water. k = 1 - n² (1 - cos²). soften the edge of
+# total internal reflection over a narrow range of unresolved normals.
+2d5604e0 1f05fca2 1f01fc43 1e3d4864 1e21c084
+1e241006 1e2c1007 1f061c7b 1e3d4b7b 1e3f5b7b
+1f0090a4 1e380884
+1e200a42 1e200a23 140000a5 1f150882 1e242863 1f161485
+# the same light direction as the visible sky. squared distance to disk.
+14000082 bd40a880 1e262842 1e273863 1e2038a5
+1e220842 1f030862 1f0508a2
+2d570ce0 1e222801 1e211800 1e222861 1e211863
+# two sun lobes, transmitted sky, whitewater and a dim underside
+1e200800 1e241001 1f010c00 140000c9
+3dc020e1 4e040400 6e20dc21
+3dc018e2 4e0406c3 4e23cc41
+3dc01ce2 1e2b1003 1e201004 1f0456e4
+1e383be3 1e232884 4e040484 4e24cc41
+# wavelength-dependent transmission. longer paths tend to the ambient water.
+3dc024e2 4e040683 4e0407e4 4e23cc44 4e0407e3
+6e24fc63 4ebcd421 1400006d
+# night exposure and a thin meniscus on the moving waterline
+14000075 3dc028e1 4e0407e2 4ea2d421 4e040400 4e20cc22
+6e22df9c
+1e3f2200 54000180
+3dc00423 4ea3d79c 4e040600 4e20cf83
+1e303be0 1e300800 4e040400 3dc030e1 1400009e
+4ea31c7c 6e1c07bc
+# write already shaded linear light with zero surface glint and foam
+ad00703d
+91008021 11000529 6b02013f 54ffe643 d65f01e0
+# +43c project the view into the plane of the moving caustic field.
+# Light rays converge toward the refracted source, including during a turn.
+2d46d4f4 2d405cf6 bd402cf8
+1f14db16 1f15df17 1f14ca39 1f15ce3a
+1f144646 1f151a66 bd403ce7 1e2708c6 1e3d48c6
+1e2608c6 1e2608c6 1e2608c7 1e2708e7
+1e2d1000 1f0018e6 1e281000 1e2028c6
+# eight samples. the integration distance follows depth and direction.
+1e214318 1e2c1000 1e204a20 1e201b18
+1e241000 1e204b18 1e281000 1e200b18
+1e380b39 1e380b5a 1e2703fb 5280010a 914f7008
+# bilinear samples of projected illumination along the viewing ray
+1e392ad6 1e3a2af7 1e3002cb 1e3002ec 1e2542c2 1e2542e3
+1e223ac0 1e233ae1 53001d6b 53001d8c
+0b0c218c 0b0b018c 8b0c090d 911011ae
+2d400da2 2d4015c4 1e223863 1e2438a5 1f000862 1f0010a4
+1e223884 1f010882 1e222b7b 7100054a 54fffd01
+1e281000 1e200b7b 1e202b7b 1e3b0b7b 1e260b7b 1400005d 17ffff24
+# vertical component of the internally reflected ray. preserve the
+# changing refracted sky elevation for the daylight gradient.
+1e2728e6 1f18c4d5 1e20c2b5 1e353bf5 1e350ab5 1e350ab5
+1e201006 1e260ab5
+1e3d4876 1e3f5ad6 1e363bf6 1e2d1006 1e2b1007 1f061ed6
+1e3b0ad6 14000013 17ffff6f
+# extinction suppresses the far silhouette continuously near grazing.
+1e281000 1e203a20 1e229005 1e250800 1e3f5800 4e040400
+6e20dc63 4e23cc3c 17ffff8c
+# in-scattered daylight and moonlight share the same wave field.
+4e0c07c1 3dc034e2 4e21cc5c bd401c80 17ffff88
+# keep the cosine of incidence before z becomes the transmitted direction
+1e2040a7 1e200a65 17ffff5a
+# project the refracted ray onto the same drifting cloud deck as draw.
+# preserve the transmitted direction across the wrapped field lookup.
+1e202368 540005ed 1e204059 1e20407a 1e2040a6
+1e281000 1e3d4861 1e202821 bd407cc0 1e211800
+2d504cd2 1f004b32 1f004cd3 1e2fd001 1e210a73
+1e204240 1e204261 914408a8 91004108 97fffe7c
+# wisps move with a different component of the wind
+1e204047 1e211003 1f034a60 1f03ce41
+bd4050c2 1e281003 1f038040 97fffe74
+1e2b1001 1f011c40 1e2ed001 1e210800 1e291001
+1e212800 1e3d4800 1e3f5800 1e3a2b41 1e3f5821
+1e210800 1e2d9002 1f02fc02 1e220b7b
+1e2d1003 1e230800 1f165816 1e204322 1e204343 1e2040c5
+2d541c86 17ffffbd
+# the meniscus reflects the current sky. the direct lobes and shafts
+# follow the illuminated fraction of the moon, leaving ambient light.
+6e22dc21 4e20cc23 17ffff61
+1e3b0800 bd401ce1 1e210800 17ffff35
+bd401ce1 1e210b7b 6e0c077e 17ffffa1

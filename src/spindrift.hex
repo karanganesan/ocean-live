@@ -1,0 +1,18 @@
+# x0 starts a stripe of the vertex stream. x1 holds its irregular sample y.
+# w2 full row width in vertices, w3 row count, w4 stripe width, s0 foam light.
+# Visit top to bottom. Writes to completed rows stay within the same stripe.
+52800409 1b097c42 1e2e5001 1e2b1002 4f00e403 2a1f03e5
+aa0003e6 2a0403e7
+# Ignore celestial coordinates and foam that has not broken off the crest.
+bd401cc4 1e202088 540003ed bd400cc5 1e2120a0 5400038d
+# Consume the projected height even when the plume clips at the top.
+bd000cc1 34000345 1e2138a5 1e200884 4e040484
+aa0603e8 b8657829 2a0503ea
+# Project up, measuring the actual pixel separation from the emitting crest.
+5100054a cb020108 b86a782b 4b0b012b 1e220166 1e2520c0 540001aa
+# Deposit a translucent layer with quadratic vertical falloff. Never dim an
+# existing source. Keep the visibility channel available for the pixel pass.
+1e2638a7 1e2518e7 1e2708e7 1e2208e7 4e0404e7
+3dc00510 4eb0d491 4e23f631 6e1c0471 4e27ce30 3d800510 35fffdca
+# Next column and next row.
+910080c6 710004e7 54fffba1 8b020000 110004a5 6b0300bf 54fffae3 d65f03c0

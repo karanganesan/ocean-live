@@ -1,0 +1,24 @@
+# Interpolate the saved camera to home or to a view centered on the light.
+# x0 output, x1 frozen start, x2 initial destination, x3 eye height, x4 [target eye, seconds]
+# x5 current light angles at [17,18], or null for reset.
+# s0 wall seconds since request, s1 starting eye. w0 remains true during travel.
+2d400c82 1e232000 1e231804 1e2e1005 1e2703e6
+# remaining = (1-t)^2 (1+2t), t clamped to [0,1]
+1e264884 1e255884 1e2438a6 1e242887 1e2528e7 1e2608c6 1e2708c6
+# target X and Z
+2d414430 2d414c52 1e323a10 1e333a31
+1f064a10 1f064e31 2d014410
+# heading and elevation, wrapping heading along the shorter arc
+2d48c430 2d48cc52 1e323a10 1e333a31
+bd402c54 1e341a15 1e2442b5 1f14c2b0
+# Pick the short arc only once. Track the displacement of the moving
+# light from the first direction, even when passing its antipode.
+b4000105 2d4894a4 1e243a54 1e253a75
+1e342a10 1e352a31 1e204092 1e2040b3
+1f064a10 1f064e31 2d08c410
+# Leave the live lens alone during centering so a pinch can overlap the turn.
+b5000125
+# zoom and eye height. The existing camera routine recomputes the unit vectors.
+bd401430 bd401451 1e313a10 1f064610 bd001410
+1e223821 1f060821 bd000061
+1a9fa7e0 d65f03c0

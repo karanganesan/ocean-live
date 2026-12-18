@@ -1,0 +1,5 @@
+# s0 departure mix, s1 target, s2 wall time, s3 duration. Return eased mix in s0.
+# The same cubic as home.hex. Both endpoints have zero velocity.
+1e231844 1e2e1005 1e2703e6
+1e264884 1e255884 1e2438a6 1e242887 1e2528e7 1e2608c6 1e2708c6
+1e213800 1f060400 d65f03c0

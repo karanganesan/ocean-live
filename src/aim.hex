@@ -1,0 +1,13 @@
+# x0 camera destination, x1 current light palette, x2 circle, s0 units/radian.
+# Use (right,forward) for heading, then (up,horizontal) for elevation.
+# The light stays above the horizon in the positive x,z quadrant.
+2d540821 bd40a823 1e214021 1e210824 1f031064 1e21c084 1e241821 1e241863
+52800003
+# Search the quarter-circle for the last direction below the target angle.
+52800004 52840005
+0b050086 fc667845 4e0c04a6 1e250827 1f069c67 1e2020e8
+1a84a0c4 53017ca5 35ffff05
+# The sine of the residual angle matches the angle to float precision.
+fc647845 4e0c04a6 1e250827 1f069c67 1e220086 1f0018e6
+350000c3 bd004406 1e204041 1e204083 52800023 17ffffea
+1e2140c6 bd004806 d65f03c0

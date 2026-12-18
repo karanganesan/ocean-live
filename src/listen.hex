@@ -1,0 +1,49 @@
+# x0 camera, x1 surface, x2 repeating emitter coordinates, x3 spatial targets,
+# w4 count, x5 constants. One [left, right, delay l, delay r, spray, impact] per patch.
+34001024
+2d400400 2d430c02 2d441404 bd402806
+2d4044b0
+# nearest copy on the periodic grid, 128 grid spacings per side
+2cc1785d 1e243bbd 1e253bde
+1e300ba7 1e2440e7 1f11f4fd
+1e300bc7 1e2440e7 1f11f8fe
+1e242ba7 1e2000e6 1e252bc7 1e2000e7
+# integrate 8 by 8 sites across four metres. the field has a duplicate
+# border at 256, hence a 257-site row stride after wrapping each coordinate.
+1e2703f0 1e2703f1 1e2703f2 1e2703f3 1e2703f4 1e2703f5 1e2703f6
+1e22101f 128001a9
+0b0900eb 53001d6b 0b0b216b 1e220138 128001a8
+0b0800ca 53001d4a 0b0b014a 8b0a102a
+bd400159 bd400d5a 1e220117 1e364b3b 1f1f6f5c
+# sum height, positive height, persistent foam, and foam on raised crests.
+# two first moments move the source with the breaking front.
+1e392a10 1e3b2a31 1e3a2a52 1f1a4f73 1f1c52f4 1f1c5715
+11001108 7100411f 54fffdeb
+11001129 7100413f 54fffceb
+# centre quiet patches with a small fixed weight. average over all 64 sites.
+1f1f4656 1e3f2ad6 1e361a94 1e361ab5
+1e281016 1e360ad6 1e360a10 1e360a31 1e360a52 1e360a73
+# fade the fixed patch to zero before its wrap, then use the moving
+# centroid for distance and head-relative direction.
+1e3d0bba 1f1e6bda bd4008b6 1e2e101b 1f16ef5b
+1e2703ff 1e3f4b7b 1e3b0b7b
+1e342bbd 1e352bde 2d4254b4 2d435cb6
+1f155227 1f161e47 1e2d101f 1e3f58e7 1e3b08e7
+# convert elevation from metres to grid units. one-cell near-field floor.
+bd400cbc 1f1c9a1c
+1e3d0bba 1f1e6bda 1f1c6b9a 1e21c35a 1e2e101f 1e3f4b5a
+2d4464b8 1e382b5f 1e3f1afb 1e3b08e7
+# spray follows lingering white water and falls off faster with distance.
+# impact follows the shorter interval in which white water is still high.
+1e201016 1e261017 1e2b1014 1f165234 1f175254 1e3b0a94 1e365a94
+1e271015 1e350a75 1e2e101f 1e3f5ab5 2d025474
+2d4044b0 1e3a1bfa
+# project into the listener frame. facing the emitter brightens it.
+1e210bbb 1f006fdb 1e220b7b 1f036f9b 1e3a0b7b
+1e200bbc 1f01f3dc 1e3a0b9c
+2d4578bd bd4030bf 1f1f7b7b 1e3b08e7
+# level and propagation delay differences for the two ears
+1e390b9f 1f1f9cfa 1f1f1cfb
+1f1d639e 1f1de39f
+2d006c7a 2d017c7e 91006063
+71000484 54fff0c1 d65f03c0

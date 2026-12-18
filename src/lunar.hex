@@ -1,0 +1,21 @@
+# x0 output, x1 LROC 1024x512 luma, x2 unit circle, x3 clear 128x128 sum/count pairs.
+# Project the near hemisphere orthographically once. Samples lie at cell centers.
+91040021 52980404 52804005 1e241000 1e200800 1e2e1001 aa0003ed
+# latitude, from -89.824 to +89.824 in image-down coordinates
+fc647842 4e0c0443 1f000063 1e390068 8b08286a 1e200842 52980406 52804007
+# longitude. x = cos(latitude) sin(longitude), y = sin(latitude).
+fc667844 4e0c0484 1f020084 1e390089 8b090d4b 3840142c 1e220185
+2d401d66 1e2528c6 1e2128e7 2d001d66 110100c6 53003cc6 710004e7 54fffe41
+91080021 11010084 53003c84 710004a5 54fffca1
+# Resolve luma and undo the approximate display curve. Empty exterior samples
+# have a neutral value so the analytic limb retains smooth subpixel coverage.
+52880005 1e249002 1e261003 1e230842 1e281004 1e2d9005
+2cc11c66 1e2148e0 1e2018c6 1e2218c6 1f0610c6 1e2020e8 1e25ccc6 bc004406
+710004a5 54fffee1
+# Downsample the disk to 64,32,16,8,4. Each pass averages four linear samples.
+1e2a1004 52801004
+8b0409ae 53017c85
+53017c86
+2cc109a1 2cc115c3 1e222821 1e252863 1e232821 1e240821 bc004401 710004c6 54ffff01
+8b0409ad 8b0409ce 710004a5 54fffe61
+53017c84 7100109f 54fffdc8 d65f03c0

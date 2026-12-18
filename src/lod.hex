@@ -1,0 +1,26 @@
+# x0 sampled row coordinates, x1 (row index, interpolation weight) per scanline
+# x2 camera, w3 output height, w4 base step, w5 uniform underside grid.
+2a0503ea
+# Use the same projected ray slopes that draw.hex sees.
+2d4d9847 bd402843 1e2e1000
+# Distance bounds are in world grid cells. Limit changes at high elevation.
+1e261010 1e249011 1e310a10 1e301871 1e2b1012
+1e325a31 1e214233 1e2b9014 1e2d1015
+52800005 52800006
+# Select a stride based on the projected footprint, with extra detail near tangency
+b8004405 1e2200b6 1f061ed6
+51000487 11000488 0b040489
+1e3122c0 1a87b087
+1e3422c0 1a87c087
+1e3522c0 1a87c107
+1e3322c0 1a87b127
+7100049f 1a870087
+7100015f 1a871087
+# Align the next sample to a multiple of the stride. Stable under slow rotation.
+0b0700a8 1ac70908 1b077d08 4b050107
+1e2200f7 1e371817 52800009
+# Emit row weights. Caller provides padding for one full step.
+1e220138 1e370b18 b9000026 bd000438 91002021
+11000529 110004a5 6b0800bf 54ffff03
+110004c6 6b0300bf 54fffb83
+b9000005 110004c0 d65f03c0

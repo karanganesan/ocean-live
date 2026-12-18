@@ -1,0 +1,26 @@
+# x0 is the interpolated sky palette. s0 is camera altitude in 1/8 m cells.
+# Approximate the remaining Rayleigh and aerosol columns with scale heights
+# 8 km and 1.2 km, using 1/(1+h/H) at the camera's low altitudes.
+1e2e101e 4e0407de 4f00e41f
+529f4002 5284b003 1e220041 1e220062
+1e212803 1e222804 1e231821 1e241842
+# Sea-level vertical optical depths, B G R. Rounded from the Earth model in
+# Hillaire 2020, table 1. No ozone column. Preserve the fourth component.
+1e2a3010 1e299011 1e291012 1e2c1013 1e330a31 1e330a52 1e330a52
+6e0c0630 6e140650
+1e289014 1e340a94 1e2b5015 1e350a94 1e220a94 4e040694 6e1c07f4
+4e040421 4e21ce14
+# Slant path at the current light elevation. Sixteen implicit Beer steps
+# in parallel, once per frame. Night has its own adapted exposure.
+bd40a415 1e261016 1e360ab5 1e351bd5 4e0406b5
+4ebe1fd6 4e35ce96 6e36ffd6
+6e36ded6 6e36ded6 6e36ded6 6e36ded6
+4eb6d7d6 bd401c17 1e373bd7 4e0406f7 6e37ded6
+# Rebalance the forward lobes, diffuse cloud and direct disk. A small part
+# of the scattered light returns to the sky gradient and its reflection.
+3dc00c01 3dc01002 3dc01403 3dc01c04 3dc04005
+4f03f417 4ebe1fd8 4eb7ced8 6e38dc21 6e38dc42
+4f02f417 4ebe1fd8 4eb7ced8 6e38dc84
+4f02f717 4ebe1fd8 4eb7ced8 6e38dca5
+4f02f417 4f02f618 6e38def7 4eb7cec3
+3d800c01 3d801002 3d801403 3d801c04 3d804005 d65f03c0

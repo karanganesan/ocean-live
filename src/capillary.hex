@@ -1,0 +1,16 @@
+# x0 receives two sets of six 4-lane vectors. x1 holds eight wind-wave
+# components (cycles per metre x and z, amplitude in metres, phase in turns).
+# x2 dispersion constants, d0 signed time. s3 = 2 pi.
+2d400841 bd400843 1e261004 1e240863 1e240863 1e281005 1e2a1006 52800042
+52800083
+2cc14430 2cc14c32
+# For wave number k, angular speed is sqrt(k * (g + k² * tension / density)).
+1e300a14 1f115234 1e21c294 1e230a95 1e350ab6 1f0206d6
+1e350ad6 1e21c2d6 1e231ad6
+# Keep the clock double precision until the full turns have been removed.
+1e22c2d6 1e22c273 1f564c13 1e644276 1e763a73 1e624273
+# Convert frequency to cycles per 0.125 m swell cell. The footprint cutoff
+# is two samples per period, with the ray pass estimating 64 cells per metre.
+1e230a52 1e320a15 1e320a36 1e250a10 1e250a31 1e250a94 1e260a94
+bd000010 bd001011 bd002013 bd003014 bd004015 bd005016
+91001000 71000463 54fffc01 91014000 71000442 54fffb81 d65f03c0

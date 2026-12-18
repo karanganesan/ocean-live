@@ -1,0 +1,19 @@
+# With x1 null, x0 holds the current, departure and destination phases in
+# turns from full moon. Rebase both ends together, even mid-transition.
+b5000161
+2d400400 bd400802 1e254043 1e233800 1e233842 1e281003 1e232842
+bd000000 2d008800 d65f03c0
+# Otherwise x0 is this frame's palette. Advance by signed simulation seconds
+# d0 over the mean synodic period d2. s1 is the selected phase offset.
+1e621800 1e22c021 1e612800 1e661002 1e620842 1e620842 1e620800
+# Linear interpolation of adjacent sin/cos pairs in the shared circle x1.
+1e654003 1e633800 1e624000 9e700062
+53003c42 11000443 53003c63 fc627821 fc637822
+0ea1d442 0e040400 0e22cc01 4e0c0422 1e214042
+bd012801 bd012c02
+# Apply phase to the halo and the reflected direct light. The specular
+# amplitudes are squared by shade.hex. Keep starlight independent.
+1e2e1003 1e213864 1e2c1005 1e250884 bd401c06 1e260884 1e243864
+1e21c085 bd40b006 bd40b807 1e2508c6 1e2508e7 bd00b006 bd00b807
+bd403c00 4e0404a5 3dc00c06 3dc01007 6e25dcc6 6e25dce7 3d800c06 3d801007
+bd003c00 d65f03c0

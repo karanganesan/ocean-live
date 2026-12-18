@@ -1,0 +1,28 @@
+# x0 camera, x1 wrapped swell, x2 dive state. sample the displaced surface
+# under the eye. w0 is 0 for air, 1 for a split lens, 2 for fully submerged.
+2d400440 bd400850 2d040400
+1e300007 1e300028 1e254002 1e254023
+1e223800 1e233821 53001ce7 53001d08
+0b082108 0b070108 8b08102b 9140056c
+bd400162 bd401163 bd401184 bd402185
+1e223863 1e2438a5 1f000862 1f0010a4 1e223884 1f010880
+1e2a1002 1e220801 1f010000 1e241003 1e230800
+# signed clearance, wetness and a separate virtual origin on either side
+1e203a11 1e2c1002 1e2a1003 1f118861 1e2e1004 1e2703e5 1e254821 1e245821
+1e232803 1e304863 bd002803
+1e243803 1e305863 2d040440 2d050c51
+1e229004 1e242220 1a9fa7e0 1e214084 1e242220 1a80a400 b9003040
+# x3 palette. refract the light through a level interface and cache
+# its horizontal displacement per unit depth and vertical component.
+2d540460 bd40a862 1e2d1003 1e2e1004
+1e214000 1e230800 1e230842 1f009005 1f029445 1e21c0a5
+1e251800 1e251842 2d068840 bd003c45
+# a thin film forms at the interface. the last sheet drains away with
+# falling distance proportional to age squared, before the camera settles.
+1e20c220 1e2c1001 1f019000 1e2703e2 1e224800
+bd400c41 1e233003 1e233821 1e224821 1e245821
+1e261005 1e250825 1e2458a5 1e213883 1e2308a5
+1e2508a5 1e254800 1e210821 2d1c0440
+# fraction of direct light, with the same phase as the sky
+bd412860 bd401c61 1e203880 1e2c1002 1e220800
+1f019000 bd001c40 d65f03c0

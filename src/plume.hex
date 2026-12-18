@@ -1,0 +1,71 @@
+# x0 vertex grid, x1 projection, x2 dive state, w3/w4 width/height,
+# w5 row spacing, x6 swell field, x7 emitter. s0 night weight.
+# Project fixed world seeds through the same rotating lens as the waves.
+2d404430 2d434c32 2d406458 2d41685f
+bd400ce1 1e213b5a 2d4404e2 1e300048 b94024e9
+bd4028fb 4f00e41c 1e2e101d bd40245e 1e2d9002 1f02f400
+1e200bde bd403ce1 1e210bde
+# independent signed variates for location and radius
+4a093529 4a494529 4a091529 1e220120 1e3b0800
+4a093529 4a494529 4a091529 1e220121 1e3b0821
+4a093529 4a494529 4a091529 1e220122 1e3b0842
+4a093529 4a494529 4a091529 1e220123 1e3b0863
+# displace by the local drift and size-dependent rise, in cells
+140000ae 1e250800 1e260821 2d4318e5 1e250842
+1e230863 1e230863 bd4048e5 1e252863 1e260863
+2d4818e5 1f1a00a0 1f1a04c1 bd402ce5 1f071465 1f1a08a2
+2d4018e5 1e252800 1e262821 bd4008e5 1e252842
+# fade out where the particles rise through the displaced wave
+1e30000a 1e30002b 53001d4a 53001d6b 0b0b216b 0b0a016b 8b0b10cb
+bd400164 1e2a1005 1e250885 1f051084 1e241005 1e250884
+1e223884 1e202088 540010ed 1e365884
+# inverse yaw and pitch: right, up, forward
+1e383800 1e393821 1e3f3842
+1e300805 1f119425 1e300826 1f111806
+1e3208c7 1f139c47 1e320842 1f1308c2
+1e2d1001 1e2138e1 1e202028 54000eed 1e3d5821 1e210884
+# centre and radius in mesh coordinates. limit the projected footprint
+2d4c5434 bd406836 bd405837 1e2200a0 1e201af7 1e351bb5
+1e271ba6 1e2608a0 1e343800 1e350800
+1e214042 1e260841 1e363821 1e370821
+1e260863 1e350862 1e370863
+1e261005 1e255842 1e255863
+# extinction and subpixel coverage
+bd404ce5 1f0574e5 1e251bc5 1e250884
+1e230845 1e3d58a5 1e250884
+# blend a small soft glint into a curved rim as its diameter resolves
+1e2d1005 1e253854 1e3c4a94 1e3d5a94
+1e3d2842 1e3d2863
+# conservative bounding rectangle, clipped to this particular grid
+1e223805 1e222806 1e3000aa 1e3000cb
+1e233825 1e232826 1e3000ac 1e3000cd
+7100015f 1a9fa14a 7100019f 1a9fa18c
+5100046e 6b0e017f 1a8eb16b 5100048e 6b0e01bf 1a8eb1ad
+6b0b015f 5400080c 6b0d019f 540007cc
+1e221ba2 1e231ba3 3dc00cf7 6e1c0797
+# y loop. row pointer plus the first clipped column.
+1b03298e 8b0e140e 2a0a03ef 1e220185 1e2138a5 1e2308a5
+# x loop. do not draw on the air side of a split ray.
+bd401dd5 1e2022a8 540004c1
+1e2201e6 1e2038c6 1e2208c6 1e2508a7 1f061cc7
+1e3d20e0 540003ea
+# circular coverage, dark core and two highlights around the meniscus
+1e273bb5 1e350ab6 1e2c9018 1e3838e7 1e20c0e7
+1e211018 1f18f4e7 1e3c48e7 1e2708e7
+1e2c1018 1f1814d9
+1e390b3a 1f18eb3a 1e3c4b5a
+1e3a0b5a 1e2a1019 1e392b5a 1e3a08e7
+1e3638e7 1f1458e7 1e2408e7
+3dc005d6 1e340ab5 1e240ab5 1e380ab5
+4e0406b5 4e0404e7 4eb5ced6 4e27cef6 3d8005d6
+910081ce 110005ef 6b0b01ff 54fffaad
+1100058c 6b0d019f 54fff98d
+2d406458 bd400c5a bd400ce1 1e213b5a
+# advance to the next fixed seed. every seek reconstructs the same plume.
+71000508 54ffe801 d65f03c0
+# taper the cloud in three dimensions. its foot bends with the drift,
+# the top widens and larger bubbles rise faster through it.
+1e200804 1f011024 1f021044 1e2e9016 1e243ad6
+1e2022c8 54fffeed 1e3d5ad6 1e2b1007 1f077445
+1e250800 1e250821 1e220846 1f0700c0 1e241007
+2d4218e5 17ffff43

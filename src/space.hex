@@ -1,0 +1,46 @@
+# x0 voice state; x1,x2 left and right outputs; w3 sample count
+# x4 six targets from listen; x5 filter constants; w6 reverse; s0 volume
+34000fc3 2a0603ec
+3dc00001 3dc00082 0e040400 2e20dc40 6e080402
+2d421003 2d431805 29441c06 fd401419 9100c008
+2d4044b0 2d414cb2 2d4254b4 2d435cb6 bd4020b8
+4e040610 0e040718 9104c00b 2d401d60 fd400d7e
+# single-sample smoothing of gain and interaural delay
+4ea1d45a 4e30cf41
+# retrace the excitation sequence in reverse. ear delays always follow the listener.
+3400010c
+4a0614c6 4a0628c6 4a0650c6 4a4644c6 4a0634c6 4a0668c6 14000004
+# independent forward excitations, filter into pressure, wash and higher spray
+4a0634c6 4a4644c6 4a0614c6 1e2200da 1e310b5a
+# Sparse excitations of each patch of spray. Two-pole damped resonator.
+2d41717d 720028df 1e2703ff 1e3f0f5b bd40117f
+# each new bubble shifts the two-pole resonance around this patch's base
+# pitch. keep its coefficient fixed between excitations as the ring decays.
+54000081 bd40157d 1f1f777d bd00097d
+1e3d081d 1f1cf4fd 1f1f777d 1e204007 1e2043a0
+1e233b5b 1f120f63 1e24387b 1f131364
+1e25389b 1f141765 1e2638bb 1f151b66
+# follow spray and impact at audio rate, including after a seek or turn.
+# the breaking front lifts the pressure band. bubbles and high spray
+# continue as the front subsides, following the same foam as the image.
+fd40089c 0ebed79c 0e30cf9e 4e0c07dd
+1e2638ba 1f1d6b5a 1e25389b 1f166b7a
+1e24387b 1f17037b 1f1e6b7a bc27791a
+# fractional position of each ear in a 64-sample delay line
+6e01403a 1e2200fc 0e04079c 0ebad79c
+1e300389 4e0c079f 1e3003ea
+1e22013d 1e22015f 6e0c07fd 0ebdd79d
+53001529 5300154a
+bc69791b bc6a791f 6e0c07fb
+11000529 1100054a 53001529 5300154a
+bc69791c bc6a791f 6e0c07fc
+0ebbd79c 0e3dcf9b
+# head shadow on the far ear. Delay > 16 samples attenuates treble.
+0f01f61d 0ebdd75a 0f00e41f 0e3ff75a 2e38df5a
+0ebbd73c 0e3acf9b 0ebb1f79
+# mix smoothly into two non-interleaved host channels
+bd40003c bd40005d 6e0c07bc 0e21cf3c
+0f03f5dd 0f07f5df 0ebdf79c 0e3ff79c
+bc00443c 4e0c079f bc00445f
+110004e7 530014e7 71000463 54fff401
+3d800001 2d021003 2d031805 29041c06 fd001419 2d001d60 fd000d7e d65f03c0

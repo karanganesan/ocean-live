@@ -1,0 +1,13 @@
+# local app and generated test, measurement and build files
+/ocean live.app/
+/out/
+*.dSYM/
+*.ips
+*.log
+
+# macos and local python environments
+.DS_Store
+._*
+.venv/
+__pycache__/
+*.pyc

@@ -1,0 +1,11 @@
+# x0 swell row, x1 focus row, x2 sunlight visibility.
+# Use the signed curvature of the moving wave to concentrate downwelling
+# light. slopes.hex stores left minus right and top minus bottom.
+1e2c1010 1e271011 1e2e1012 1e2703f3 1e2d9014
+91400404 91004084 aa0103e5 52802006
+2d400801 2d411003 bd401005 bc410486 bc404447
+1e212820 1e253800 1e263800 1e232842 1f108040
+1f114000 1e334800 1e325800 1e200800
+1f14c884 1e240800 1e270800 bc004420
+91004000 710004c6 54fffd81
+bd4000a0 bd000020 d65f03c0

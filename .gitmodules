@@ -1,0 +1,4 @@
+[submodule "deps/zerolang"]
+	path = deps/zerolang
+	url = https://github.com/vercel-labs/zerolang.git
+	branch = main

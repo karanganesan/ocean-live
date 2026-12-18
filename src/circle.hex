@@ -1,0 +1,6 @@
+# x0 array of cos/sin pairs, w1 count, d0/d1 step rotation
+# Double precision recurrence, round once per table entry.
+1e6e1002 9e6703e3
+1e624044 1e624065 2c811404
+1e600846 1e600867 1f419866 1f411c43
+1e6040c2 71000421 54fffee1 d65f03c0

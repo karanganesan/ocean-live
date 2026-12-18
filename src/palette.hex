@@ -1,0 +1,18 @@
+# x0 output, x1 morning, x2 moonlight, x3 twilight accents. s0 eased weight.
+# The warm band rises and recedes with [4t(1-t)]², zero slope at both ends.
+aa0303e5 1e2e1004 1e203884 1e200884 1e221003 1e230884 1e240884 4e040484
+aa0003e4 4e040400 528001e3
+# interpolate light, haze, sky, foam, scatter, glints and cloud tint
+3cc10421 3cc10442 4ea1d442 4e20cc41 3cc104a3 4e24cc61 3c810401 71000463 54ffff01
+# Copy the celestial data, then blend the disk in linear light.
+528000c3 3cc10442 3c810402 71000463 54ffffa1
+3dc04085 3dc04c86 3dc05087 4ea6d4a5 4e20cca6 4e24cce6 3d804086
+# Let the sky darken before bringing the stars into view.
+1e200802 1e200842 bd003c82
+# normalize interpolated light direction for coherent highlights and reflection
+2d540c82 bd40a884 1e220845 1f031465 1f041485 1e21c0a5
+1e251842 1e251863 1e251884 2d140c82 bd00a884
+# match the projected disk centre to the incident ray
+1e2e1005 1e2328a5 1e214042 1e251842 1e251884 2d1e1082
+# Stereographic scale depends on elevation. Preserve the angular radius.
+bd410c86 1e2628c6 1e2618a5 bd00f885 d65f03c0

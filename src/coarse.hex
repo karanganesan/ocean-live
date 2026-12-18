@@ -1,0 +1,19 @@
+# x0 wrapped source, x1 lower resolution surface, w2 output dimension.
+# Each site averages height, both slope components and crest coverage over
+# a four by four patch. Both input and output include a repeated border.
+531a6443 11004063 2a0203e4 aa0103eb aa0003e5
+4f02f61f 6e3fdfff
+# Four row pointers and a saved pointer to the first output site.
+8b0300a6 8b0300c7 8b0300e8 aa0b03e9 2a0203ea
+# Vector sum in a balanced tree, scaled by 1/16.
+acc104a0 acc10ca2 acc114c4 acc11cc6
+acc144f0 acc14cf2 acc15514 acc15d16
+4e21d400 4e23d442 4e25d484 4e27d4c6
+4e31d610 4e33d652 4e35d694 4e37d6d6
+4e22d400 4e26d484 4e32d610 4e36d694
+4e24d400 4e34d610 4e30d400 6e3fdc00
+3c810560 7100054a 54fffcc1
+# Repeat the first column and skip the last source column.
+3dc00120 3c810560 91004105 71000484 54fffb81
+# Repeat the full first row including its final site.
+11000442 3cc10420 3c810560 71000442 54ffffa1 d65f03c0

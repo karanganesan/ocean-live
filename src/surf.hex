@@ -1,0 +1,26 @@
+# x0 channel state, x1 output, w2 frames, w3 reverse, s0 gain, s1 eye height
+34000902 2a0303e4
+# roll off the diffuse wash with altitude, leaving a distant bed.
+# gain *= 1/4 + (3/4) / (1 + height / 64 cells), before the gain ramp.
+1e2703fb 1e3b4821 1e28101b 1e3b0b7b 1e2e101c 1f1b703b
+1e2d101c 1e3b1b9c 1e2a101b 1e3b2b9c 1e3c0800
+b9400003 2d408801 2d419003 2d429805 2d439c10
+2d44c811 2d45d013 2d46d815 2d47e017 2d48e819
+# Run the noise source and both swell oscillators backward or forward.
+34000184
+# inverse xorshift32 and inverse symplectic updates
+4a031463 4a032863 4a035063 4a434463 4a033463 4a036863
+1f1718a6 1f1794c5 1f181e07 1f18c0f0 14000008
+# forward
+4a033463 4a434463 4a031463
+1f1714c5 1f1798a6 1f1840f0 1f189e07
+1e22007b 1e320b7b
+# four IIR stages
+1e213b7c 1f130781 1e22383c 1f140b82
+1e23385c 1f150f83 1e24387c 1f161384
+# swell envelope and gain ramp
+1f1364bc 1f1a721c 1e31381b 1f164771
+# combine rumble, wash and spray
+1e24387b 1e23385d 1f136fbb 1e22383d 1f1a6fbb
+1e3c0b7b 1e310b7b bc00443b 71000442 54fffac1
+b9000003 2d008801 2d019003 2d029805 2d039c10 bd002411 d65f03c0

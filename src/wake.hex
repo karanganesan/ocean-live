@@ -1,0 +1,24 @@
+# x0 array of 32 unorm8 crest grids newest first, x1 envelope output,
+# w2 first site, w3 positive site count (multiple of 16), s0 255.
+# A crest of age a ticks contributes max(0, 1-a/32)^2 times its initial strength.
+52800404 1e220081 1e210822 1e220800 1e2e1003 1e201860
+4e040400 4e040421 4e040463 4f00e41f
+# sixteen adjacent sites, four groups of (start,end) over this tick
+aa0003e5 52800404 4ea11c24
+4ebf1ff0 4ebf1ff1 4ebf1ff2 4ebf1ff3
+4ebf1ff4 4ebf1ff5 4ebf1ff6 4ebf1ff7
+# each earlier crest. unscaled weights at both ends of the time interval
+f84084a6 3ce268c5 6e24dc86 4ea3d484 6e24dc87
+4e1f38b8 4e1f78b9 4e5f3b1a 4e5f7b1b 4e5f3b3c 4e5f7b3d
+6e21db5a 6e21db7b 6e21db9c 6e21dbbd
+6e26df58 6e27df59 4e38f610 4e39f631
+6e26df78 6e27df79 4e38f652 4e39f673
+6e26df98 6e27df99 4e38f694 4e39f6b5
+6e26dfb8 6e27dfb9 4e38f6d6 4e39f6f7
+71000484 54fffc01
+# normalized (strength, change) for each group of four
+4eb0d631 4eb2d673 4eb4d6b5 4eb6d6f7
+6e20de10 6e20de31 6e20de52 6e20de73
+6e20de94 6e20deb5 6e20ded6 6e20def7
+ac814430 ac814c32 ac815434 ac815c36
+11004042 71004063 54fff841 d65f03c0

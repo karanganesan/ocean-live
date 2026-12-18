@@ -1,0 +1,123 @@
+# x0, x1 two bracketing vertex rows; x2 BGRA or half floats; w3 width; w4 stride; x5 palette
+# s0 vertical weight, s1 focal length in pixels, x7 two adjacent lunar levels.
+f94000ea 294134ec 1e26002b
+4e040418 1e2e101b 4e04077b 1e220081 1e211b62
+3dc038b9 4e040442 6e22df39 1e221003 1e22087a 4e04075a
+bd40ccbc 4e04079c 4f00e41f
+ad400400 ad400c22 4ea0d442 4ea1d463 4e38cc40 4e38cc61
+# next pair, interpolate vertically and compute deltas
+ad410c02 ad411424 91008000 91008021
+4ea2d484 4ea3d4a5 4e38cc82 4e38cca3
+4ea0d442 4ea1d463 4eb91f37 2a0403e7
+# interpolate base radiance and visibility
+4e040430 4e0c0431 4e140432 4e1c0433
+4e040464 4e0c0465 4e140466 4e1c0474
+4e37cc90 4e37ccb1 4e37ccd2 4e37ce93
+# four reflected rays and rough foam, or celestial coordinates for the sky
+4e040404 4e0c0405 4e140406 4e1c0407
+4e040454 4e0c0455 4e140456
+4e37ce84 4e37cea5 4e37cec6
+4e1c0454 4e37ce87
+1e202268 54000bc4
+# nonlinear specular at display resolution
+6e24dc84 4e25cca4 4e26ccc4
+3dc02cb4 4e0c0695 4e1c0696
+4e24d6b5 4e24d6d6
+4e04069d 4e14069e
+6e35ffb5 6e36ffd6 6e35deb5 6e36ded6
+# combine two lobes
+4f03f41d 4e3dced5 4f03f49d 6e3ddeb5 6e33deb5 6e33deb5
+3dc024b4 4e040684 4e0c0685 4e35cc90 4e35ccb1 4e35d652
+# foam contribution
+4f02f406 4ea6d4e7 4e3ff4e7 4ebbf4e7 6e33dce7
+bd409ca6 4e0404c6 4e26ccf0 4e26ccf1 4e26ccf2
+# branch to linear extended RGBA16F when w6 is set
+35000286
+# SDR transfer. Compress the highlights before applying the display curve.
+4f03f484 4ea4d605 140000d8 6ea1fa10 6ea1fa31 6ea1fa52
+6e3cde10 6e3cde31 6e3cde52
+6ea1ba10 6ea1ba31 6ea1ba52
+4f285631 4f305652 4eb11e10 4eb21e10 4f0777f0
+3c810450 1400001e
+
+# HDR. Clamp to normalized binary16 range and 4x white.
+# Rebase exponent, round mantissa, interleave R,G,B,opaque across four pixels.
+4f016704 4ea41c85 4f045405 4f00f606
+4e25f610 4e25f631 4e25f652 4ea6f610 4ea6f631 4ea6f652
+6ea48610 6ea48631 6ea48652
+4f002607 4ea78610 4ea78631 4ea78652
+6f330610 6f330631 6f330652
+4e501a10 4e511a31 4e521a52 4f01a793
+4e513a54 4e533a15 4e953a96 4e957a94 ac815056
+# next four pixels
+4e3ad6f7 710010e7 54fff1e1
+4e22d400 4e23d421 6b040063 54ffef2c 140000cb
+# Celestial fragments. The same projection as draw.hex makes the disk and
+# the star field stable when the camera moves or the sampling grid changes.
+4eb3d7f3 6e24dc94 4e25ccb4 6eb0fa95 1e22101d 1e3d22a0 54000c6c
+# Antialias the limb over about one output pixel. v22 carries coverage.
+4eb4d774 bd410cb5 1e270176 1e360ab5 4e0406b5
+4f03f416 4e35ce96 4e3ff6d6 4ebbf6d6 6e33ded6
+# Limb shading. The morning sun can skip all atlas reads.
+4e3ff694 6ea1fa94 4f03f515 4f02f61d 4e3dce95
+b9401ca8 34000888
+# Rotate stereographic coordinates into local east and down on the disk.
+3dc048b4 4e04069d 4e0c069e 6e3ddc86 4ebecca6 6e3ddca7 4e3ecc87
+4ea61cc4 4ea71ce5 4f00e407 5280008e
+# Four pixels, two mip levels each. Half a texel offset aligns pixel centers.
+2a0c03e9 aa0a03e8
+1e22013d 1e2c101e 1e3e0bb4 1e3e3a9e 1f14789d 1f1478b4
+# Clamp both the lower texel and the fractional offsets at the atlas edges.
+1e3903af 1e390290 51000931 6b1101ff 1a9131ef 6b11021f 1a913210
+1e2201fe 1e3e3bbd 1e3f4bbd 1e3b5bbd 1e22021e 1e3e3a94 1e3f4a94 1e3b5a94
+# Four consecutive texels in two rows, reconstructed in linear light.
+1b093e0f 8b0f090f 8b0909f0
+2d404dfe 1e3e3a73 1f1d7a7e 2d401a13 1e3338c6 1f1d4cd3
+1e3e3a73 1f147a7e 6b0c013f 540000c1
+6e0407c7 1b097d2f 8b0f0908 53017d29 17ffffda
+# Blend levels and rotate to the next lane.
+1e3e38e6 1e2701b4 1f1478de 6e0407c7
+6e0720e7 6e042084 6e0520a5 710005ce 54fff9e1
+# Introduce lunar surface contrast continuously through twilight.
+1400005d bd401cb4 4e040694 4e04077e 4e34ccfe 6e3edeb5
+# Composite the light source through the moving veil of cloud.
+3dc040b4
+4e04069d 6e35dfbd 4eb0d7bd 4e36cfb0
+4e0c069d 6e35dfbd 4eb1d7bd 4e36cfb1
+4e14069d 6e35dfbd 4eb2d7bd 4e36cfb2
+17ffff5f
+# Stars. Hash each fixed sky cell and jitter the point within it.
+b9403ca8 34ffeba8 4e040d04 6e24de73
+4ea1b8c4 4ea1b8e5 4e21d894 4e21d8b5 4eb4d4c6 4eb5d4e7
+4f2a54b4 6e241e94 528f3628 72b3c6e8 4e040d15
+4eb59e94 6f300696 6e361e94 4eb59e94
+6f30069e 4f30569d 6f3007bd
+# The magnitude has a separate hash, independent of position in the cell.
+4eb59e94 4e21da96 6e21dbbd 6e21dbde
+3dc044b4 4e040684 4e0c0685
+6e24dfbd 6e24dfde 6e25ded6
+# brighter stars are much rarer
+6e36ded6 6e36ded6 6e36ded6
+4ebdd4c6 4ebed4e7
+6e26dcc6 4e27cce6
+# screen-space soft points, attenuated toward the horizon
+1e270175 4e140684 4e0406b5 6e24deb5 6e35deb5
+4ebb1f64 4eb5ccc4 4e3ff484 6e24dc84 6e24dc84
+4e1c0685 6e25ded6 6e33ded6 6e36dc84
+4e24d610 4e24d631 4e24d652 17ffff26
+# Leave darker radiance alone. Above 0.625 smoothly approach reference
+# white with y = x - d*d/(d+0.375), d=max(x-0.625,0). HDR bypasses this.
+4ea4d626 4ea4d647 4e3ff4a5 4e3ff4c6 4e3ff4e7
+4f02f704 4e24d4b3 4e24d4d4 4e24d4f5 6e33fcb3 6e34fcd4 6e35fcf5
+4eb3ccb0 4eb4ccd1 4eb5ccf2 17ffff1a
+# Resolve the lunar surface normal at each output pixel. v4 and v5 still
+# contain east and down after four lane rotations. v20 is the visible depth.
+6e24dc94 4e25ccb4 4eb4d774 4e3ff694 6ea1fa94
+# Dot with the solar direction in lunar space. The terminator is the
+# intersection of the visible sphere and the plane through the origin.
+3dc048b3 4e14067d 4e1c067e 4f02f413 6e33de73 4e33d694
+6e3dde9d 4e3ecc9d 4e3ff7bd
+# Lommel-Seeliger scattering 2*mu0/(mu0+mu), softened by 1/64 at grazing
+# angles. Cap forward brightening and retain faint earthshine in shadow.
+4e3dd694 4e3dd7bd 6e34ffbd 4f03f69e 4ebef7bd
+4ebdd77e 4e33cfdd 6e3ddce7 4ebbd4e7 17ffff8d d65f03c0

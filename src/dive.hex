@@ -1,0 +1,16 @@
+# x0 home camera, x1 padded keys, x2 frame state, s0 seconds.
+# sample a uniform catmull-rom path. reflected end keys give zero end velocity.
+1e241001 1e215800 1e2703e1 1e214800 1e204018
+1e300003 1e254001 1e213800 8b031421
+1e2e1007 1e2038e1 1e3c1002
+# outer weights -t(1-t)^2/2 and -t^2(1-t)/2
+1e210803 1e220863 1e200864 1e210863
+1e212825 1e2728a5 1e200806 1e2508c6 1e2638e5 1e2438a5 1e2338c6
+# position and pitch in the first vector, heading, zoom and accents in the second
+ad404430 ad414c32 ad425434 ad435c36
+4e040463 4e0404a5 4e0404c6 4e040484
+6e23de10 6e23de31 4e25ce50 4e25ce71 4e26ce90 4e26ceb1 4e24ced0 4e24cef1
+4e1c0612 bd004812 bd004411 4e0c0633 bd001413
+# use the normal camera's circle interpolation with extra room to look up
+bd403414 1e214294 bd003014
+3dc00802 4e22d610 6e1c0710 ad004450 d65f03c0

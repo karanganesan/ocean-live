@@ -1,0 +1,13 @@
+# x0 initialized modes, x1 signed indices / relative amplitude / initial phase
+# w2 count, x3 gravity and capillary constants; s0 samples/m, s1 scale in metres
+2d400c62 2d411464 1e240800
+29401424 2d411c26 91004021
+1e220090 1e2200b1
+# |k| in rad/m. Deep-water dispersion includes surface tension.
+1e300a10 1f114231 1e21c231 1e200a31
+1e310a30 1f030a10 1e310a10 1e21c210 1e250a10
+1e2108c6
+# bit-reverse both signed frequency indices for the two transform axes
+5ac00084 5ac000a5 53187c84 53187ca5 0b052084
+b9000004 bd000406 2d011c10 91004000
+71000442 54fffce1 d65f03c0

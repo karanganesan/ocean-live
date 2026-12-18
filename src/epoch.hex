@@ -1,0 +1,4 @@
+# d0 signed time. return the 16 Hz tick in x0 and write its [0,1) fraction to [x0].
+# round DOWN even before the first second. x1 receives the tick's timestamp.
+1e661001 1e610801 1e654022 1e623823 1e624063 bd000003
+1e661004 1e641844 fd000024 9e700040 d65f03c0

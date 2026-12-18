@@ -1,0 +1,59 @@
+# x0 receives a 257 by 257 tile, x1 scratch, w2 seed, s0 random scale
+# build a periodic noise lattice once at startup
+# x16 holds the map base for both passes. w15 is a lattice index.
+aa0003f0 aa0103e3 52a00024
+4a023442 4a424442 4a021442 1e220041 1e200821 bc004461
+71000484 54ffff21
+# six octaves from 8 to 256 cells per repeat
+1e211010 1e201011 1e2c5012 1e261013 1e2c1014 1e331a93
+52800005
+52800004
+1e220080 1e2200a1 1e330800 1e330821
+1e2703e6 1e2e1007 528000e6 528000c7
+# wrap both indices at the current octave
+1e300008 1e300029 1e220102 1e220123
+1e223802 1e233823
+1100050a 1100052b 0a060108 0a060129 0a06014a 0a06016b
+0b09210c 0b09214d 0b0b210e 0b0b214f
+bc6c7835 bc6d7836 bc6e7837 bc6f7838
+# cubic interpolation weights
+1f11c044 1f11c065 1e220842 1e230863 1e240842 1e250863
+1e353ad6 1e373b18 1f0256d5 1f025f17 1e353af7 1f0356f5
+1f071aa6 1e3208e7 1e202800 1e212821
+0b0600c6 110004c6 710004e7 54fffb21
+# repeat border is identical to the first column and row
+3d800006 91004000 11000484 7104049f 54fff981
+110004a5 710404bf 54fff901
+# Sweep a 256 x 256 x 16 density field, top down. The two scratch planes
+# alternate as incoming and outgoing sunlight. No volume persists at runtime.
+aa0103e3 52a00024 1e2e101f 4e0407ff
+3c81047f 71001084 54ffffc1
+1e2703fe 1e28101d 1e3dd01c
+1e2d101b 1e2b901a 1e2e9019 1e2c1018 1e2b1017
+1e291016 1e289015
+528004a6 52800b67 52800202
+# Height profile and the incoming light row two samples toward the sun.
+aa1003e0 52800004 1e3c0b93 1f13eb73
+11000888 53001d08 53001c89 8b082828 8b092869
+0b04048a 0b07014a 0b06008b 52800005
+# Rotate and shear the erosion field through height. Each slice has its
+# own density. The coarse field controls where towers and holes form.
+0b0504ac 0b0b018c 4b05014d 53001d8c 53001dad
+0b0d21ad 0b0d018c 8b0c120c bd400181
+2d401000 bd400805 1f194c00 1f180020 1e3e4800 1e3f5800
+# Project the beam 3/8 sample sideways each step and integrate extinction
+# through two half steps. Use the midpoint illumination for in-scattering.
+53001cac 1100058d 53001dad bc6c7901 bc6d7902
+1e213842 1f170441
+1f157c02 1e221be2 1e220821 1e220823 bc2c7923
+# Composite from far to near, accumulating premultiplied light and opacity.
+1e360800 1e243821 1f001024 1e253be2 1f001445 2d009404
+91004000 110004a5 710404bf 54fffb81
+11000484 7104049f 54fffa01
+aa0103ec aa0303e1 aa0c03e3 11000cc6 110004e7 1e3d2b9c 71000442 54fff881
+# Normalize the direct term and add diffuse skylight. Preserve the original
+# lattice and integrated coverage alongside the two channels used by draw.
+aa1003e0 52804022 72a00022 1e3b1010 1e2c9011 1e2a1012 1e3d0bb3
+2d400400 bd400802 1e332821 1e332843 1e231821
+1f184421 1f124003 1f1b0c43
+2d000403 2d010800 91004000 71000442 54fffe81 d65f03c0

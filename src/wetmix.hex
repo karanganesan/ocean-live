@@ -1,0 +1,60 @@
+# x0 one ear, x1 in-place mono, w2 count, x3 wetness, gap, agitation,
+# time. x4 coefficients at 48 khz, w5 audible, w6 negative time.
+# q16 envelopes = immersed, pressure front, spray, entrained air.
+34001602
+ad404c92 3dc00895 3dc00010
+# q17 is the target. p = max(0,1-(gap/2)^2)^2 for contact.
+2d400460 2d410c62 1e2c1004
+# a replay can start halfway through a splash. during the dry lead-in
+# use the short mute ramps to clear that tail without a discontinuity.
+1e242060 1a9fa0a5 1e2e1005 1e240821 1f019421
+4f00e41f 1e3f4821 1e210821
+# the descending ear hits harder. reverse swaps the two crossings.
+1e221004 1e242060 1a9fa7e9 4a060129 8b09108b
+3dc00d71 4e040426 6e26de31 6e040411
+# shape pressure as p^5. ambient bubbles fall off with agitation at depth.
+4e0c0623 1e210821 1e210863 1e210863 1e3f4863 6e0c0471
+4e1c0623 bd405c84 1e240842 1f020c03 6e1c0471
+35000065 4ebf1ff1 4eb21e53
+# state, coefficients and impulse scratch. the pressure source is
+# coherent across ears. spray, turbulence and resonances are independent.
+3dc00414 29442007 2d455c16 ad41e418 3dc0141a
+ad43f09b 3dc0189d 9101400a 9102408b 9101800c
+3dc01c06 bd408007 3dc03c9e 9101c00e 9103808f
+# increment each envelope at audio rate with separate attack and decay
+4eb0d620 6e32dc01 6e33dc00 4e21f400 4e20d610
+# two reversible excitations, signed xorshift32
+340001c6
+4a0714e7 4a0728e7 4a0750e7 4a4744e7 4a0734e7 4a0768e7
+4a081508 4a082908 4a085108 4a484508 4a083508 4a086908 14000007
+4a0734e7 4a4744e7 4a0714e7 4a083508 4a484508 4a081508
+bd405080 1e2200e1 1e220102 1e200821 1e200842
+4e040423 6e1c0443 4eb4d463 4e35cc74
+# sparse impulse to one air pocket. let the pitch rise through the ring.
+# low two selector bits choose the radius band, next two its tuning.
+4ebf1fe3 720018ff 54000221
+530720e9 530728ed bc6d7964 bc297944 bc297981
+3d801c06 bc6979e5 1e252884 bc2979c4 3dc01c06
+1f011c27 1e2f9005 1e2558e7
+3dc0141a 3dc01803 3d80181f
+# approach each pitch separately and break the spray up into short packets
+4ea6d742 4e3ecc46 bd40dc85 1e2508e7
+# y = (2 r cos w) y1 - r^2 y2 + pulse
+6e3cdc63 4e26cf03 4ebbcf23 4eb81f19 4ea31c78
+4e0c0704 4e140705 4e1c0702 1e242864 1e2228a5 1e252884
+4e1c0605 1e250884
+# crossfade the positioned breakers into the immersed low pass.
+bd400020 2d4a8881 1e363803 1f015876
+4e1c0685 1e3738a3 1f025c77 1e3738a5
+4e1c07a3 1e230ac3 1e203863 1f100060
+# pressure and turbulence, then the hiss above the interface
+4e0c0601 4e1407a2 1e220822 bd40d083 1f100862
+1f0200a0 4e140685 4e0c07a2 1e220821
+bd40d483 1f100463 1f0300a0
+4e0c0681 1e213a81 4e140602 1e3d0842
+1e2c1005 1e201003 1f0314e5 1e250842
+bd40d883 1e2e1005 1f109463 1e230842 1f020020
+1e242800 1e2dd005 1e255800 1e2140a5 1e254800
+bc004420 71000442 54fff1c1
+3d801c06 bd008007
+3d800010 3d800414 29042007 2d055c16 ad01e418 3d80141a d65f03c0
