@@ -18,11 +18,11 @@ ad400d62 3dc00584 3dc00985
 # x5 ripples, x6 camera. All rays start on the same image plane from lens.hex.
 aa0603f0 bd402a10 1e2e101f 294c2a09
 1e220064 2d4d8600 2d4e8e02 1f010091 1f030883 1e260071
-14000202 aa1e03ef 1e24101e 1e2703fd
+140001f4 aa1e03ef 1e24101e 1e2703fd
 # one reciprocal per row for all conservative tracing steps
 1e2b1013 1e312a73 1e331bf3
 # Altitude-dependent haze is constant over the entire row.
-1e261002 bd40dc83 1e232842 1e302863 1e231842 140002d8
+1e261002 bd40dc83 1e232842 1e302863 1e231842 140002ca
 # vertex
 1e2201a0 1e270121 1e270142 1f020400
 2d400a01 1e270223 1e230844 1f011012 1e23083b 1f02ec1b
@@ -34,28 +34,28 @@ aa0603f0 bd402a10 1e2e101f 294c2a09
 2d421083 1e222865 1e251863 1e222885 1e251884
 1e310800 1e3d5800 1e202800
 3dc0089c 3dc00c85 3dc01086 3dc01487
-4e040463 4e040484 14000182 4e23ccbc 4e24ccdc 4e21ccfc
+4e040463 4e040484 14000174 4e23ccbc 4e24ccdc 4e21ccfc
 bd401884 1e242220 540000cc
 # sky: no water highlight or foam
-1400010c 6e1c07bc 4f00e400 ac817020 14000104
+140000fe 6e1c07bc 4f00e400 ac817020 140000f6
 # march. seed lower bracket even if first point lies below a crest
-aa0003e6 1e2703f5 1e204219 1e241001 140002bd 1e311a94 5280060e
+aa0003e6 1e2703f5 1e204219 1e241001 140002af 1e311a94 5280060e
 # march loop
-2d440600 1f120280 1f1b0681 940001cb
+2d440600 1f120280 1f1b0681 940001bd
 1e2a1001 1e200821 1f010018 1f11c296 1f1edb16 1e2022c8 5400016d
 1e204295 1e2042d9 1e330ac2 bd400483 1e340863
-1e234842 1e222a94 710005ce 54fffda1 14000159
+1e234842 1e222a94 710005ce 54fffda1 1400014b
 # tighten the bracket before interpolation
 1e2042da 5280004e
 # bisect
 1e352a96 1e2c1001 1e210ad6 2d440600
-1f1202c0 1f1b06c1 940001b1 1f11c2c2 1e2a1001 1e200821 1f010003 1f1e8862 1e202048
+1f1202c0 1f1b06c1 940001a3 1f11c2c2 1e2a1001 1e200821 1f010003 1f1e8862 1e202048
 1e35ced5 1e36ce94 1e39cc59 1e22cf5a 710005ce 54fffdc1
 # secant on final bracket
 1e353a81 1e3a3b22 1e390821 1e221821 1e212ab4
 1e260283 2d440600 1f120297 1f1b0694
 # get height, derivatives, and retained whitecap coverage
-1e27d006 1e262200 54001e2c
+1e27d006 1e262200 54001c6c
 1e2042e0 1e204281 97ffff5f
 # Bilinear sunlight visibility at the same coordinates as the height field.
 914810ab 9100816b 8b08096b
@@ -66,8 +66,8 @@ aa0003e6 1e2703f5 1e204219 1e241001 140002bd 1e311a94 5280060e
 # keep the original four swell values in v2 for filtering at a distance
 1e221001 1e382b03 1e232821 1e390839 1e3a083a
 # fine slopes. Angular footprint estimated from vertex spacing and incidence.
-1400018e 1e261001 1e3e0af7 1e3e0a95 1f015f37 1f015755
-4e1c0600 1e270061 1e200834 1e261000 1e202280 5400392a
+14000180 1e261001 1e3e0af7 1e3e0a95 1f015f37 1f015755
+4e1c0600 1e270061 1e200834 1e261000 1e202280 5400376a
 1e2042e0 1e2042a1 97ffff3a
 4e0c0443 4e140444 4e1c0445
 # smooth the slope and foam together. both reach zero with zero derivative
@@ -80,9 +80,9 @@ aa0003e6 1e2703f5 1e204219 1e241001 140002bd 1e311a94 5280060e
 1e201000 1e202280 540001ea
 1e211000 1e350800 1e311001 1e370821 97ffff20
 4e0c0443 4e140444 1e201000 1e343800 1e200800 1e221001 1e210800
-1f00687a 14000161
+1f00687a 14000153
 # texture the whitecaps, then normalize view and normal for incidence
-140001d3
+140001c5
 1f197f21 1f1a0741 1e21c021 1e211be1
 1f19c642 1f1a8b62 1e200842 1e210842 1e3d4842 1e3f5842
 # fresnel
@@ -100,26 +100,26 @@ bd40c086 1e261005 1e2518c6 1e243be5 1f0610a4
 1e2508a5 1f0614c5 1f0714e5
 # sun lobe and broad reflection
 # reflected sky uses solar distance and elevation
-bd40a481 1e2128e7 1e20c0e7 1e2140e7 140000ca
+bd40a481 1e2128e7 1e20c0e7 1e2140e7 140000bc
 2d420480 1e252802 1e221800 1e252822 1e221821
 3dc00896 3dc00c82 3dc01083 3dc01486
 4e040400 4e040421 4e0404e7 4e20cc56 4e21cc76 4e27ccd6
 # Include the reflection of the moving cloud layer before squaring the sky.
-140000d8
-# blue-green transmission at high crests
-1e221001 1e380821 1e2a1002 1f020741 1e3d4821 1e3f5821
-# Looking through a backlit crest increases blue-green transmission.
-4e0c0637 4e0c0614 bd40a885 bd40a086
-1e250b65 1f069645 1e3408a5 1e3d48a5
-1e2a1002 1e2d1006 1f0218a5 1e250821
-# The apparent thickness of a crest increases toward the nadir.
-1e340a23 1e230863 1e2c5005 1f05fc65 1e250821
-3dc01885 1e201002 4e040442 6e22dca5
-# Subsurface ambient and sun-facing lift. Keep unlit troughs blue.
-bd40a886 2d541c83 1f061f47 1f039f27
-1e3d48e7 1e3f58e7 1e281003 1e2d9006 1f0318e7 1f031ee7
-4e0404e3 6e23dca5 3dc02087
-1e2c1002 1f027ee2 1e220821 4e040421 4e21cce5 6e25dca5
+140000ca
+# Water color. Unbroken crests keep the deep blue of the surrounding swell.
+# Green light needs a thin, steep crest. Weight height by squared slope.
+1e390b21 1f1a0741 1e380821 4e0c0637 4e0c0614
+# It also needs light from behind. The horizontal view and light directions
+# align toward the sun or moon and vanish straight down.
+bd40a886 2d541c83 1e260b65 1f039645
+1e3408a5 1e3d48a5 1e250821
+# Crests in shadow transmit nothing. Scale by four, then limit to 0..1.
+1e221002 1e220ae2 1e220821 1e3d4821 1e3f5821
+# Sun-facing lift for the water body. Keep unlit troughs blue.
+3dc01885 1f061f47 1f039f27 1e3d48e7 1e3f58e7
+1e2a1003 1e2f9006 1f0318e7 1f031ee7 4e0404e3 6e23dca5
+# Blend the transmitted color, then square into linear light.
+3dc02087 4e040421 4e21cce5 6e25dca5
 # mix water and reflected sky with Fresnel, then add glints
 4ea5d6d6 4e040484 4e24cec5
 # atmosphere in radiance space, carry visibility for sparkle and foam
@@ -130,7 +130,7 @@ bd40a886 2d541c83 1f061f47 1f039f27
 6e3cdf9c 4ebcd4a5 4e040400 4e20ccbc
 140000ce 6e1c041c ac817035
 # next vertex
-110005ad 6b0201bf 54ffd903 d65f01e0
+110005ad 6b0201bf 54ffdac3 d65f01e0
 # Narrow solar aureole. The disk itself is evaluated per pixel in shade.hex.
 bd401485 1e2508a5 1e2228a6 1e2618a5 1e2508a5
 14000035 4e25d79c
@@ -149,9 +149,9 @@ bd407e15 1e370ab5 1e361ab5 2d506217
 # At high altitude, warp the shading coordinates by two differently oriented
 # noise samples. A scale of 11/64 shifts the lookup between adjacent tiles.
 1e263a15 1e2a9007 1e270ab5 1e27f007 1e275ab5 1e28d007
-914408a6 910040c6 1e270ae0 1e270a81 97fffe50
-1e204018 1e270a80 1e395001 1e370821 97fffe4b
-1f155f17 1f155014 aa0003e6 17fffefd
+914408a6 910040c6 1e270ae0 1e270a81 97fffe5e
+1e204018 1e270a80 1e395001 1e370821 97fffe59
+1f155f17 1f155014 aa0003e6 17ffff0b
 # Fade the warm inner aureole at night.
 bd401c86 1f0694a5 1e281006 1e2608a5 4e0404a5 17ffffc7
 # The negative fourth component carries transmission for either light source.
@@ -167,19 +167,19 @@ bd401c86 1f0694a5 1e281006 1e2608a5 4e0404a5 17ffffc7
 # Fade surface visibility into the unresolved horizon. Suppress isolated flickering glints.
 1e3f5800 bd401884 1e243a24 1e261003 1e230884 1e242884 1e3f5884 1e240800 17ffff90
 # Leave a band of valid unlit sky coordinates under the stars to avoid a second limb.
-1e2e1005 1e261006 1e2618a5 1e252280 54ffd16d 1e281005 17ffffd4
+1e2e1005 1e261006 1e2618a5 1e252280 54ffd32d 1e281005 17ffffd4
 # Out of march steps near grazing incidence. Use plain marine haze. The
 # distance register on this path cannot be used as a sky elevation.
-6e3cdf9c 17fffe87
+6e3cdf9c 17fffe95
 # Fast horizon falloff, -5.5 sin(e) / (1 + 2.25 sin(e)). The same sky
 # gradient for the direct view (s0 = -2 sin(e)) and reflected ray (s7).
-1e3e5001 1e20d015 1f017c01 1e350815 1e211ab5 4e0406a1 17fffe79
-1e305001 1f017ce1 1e22d002 1e2208e7 1e2118e7 17ffff32
+1e3e5001 1e20d015 1f017c01 1e350815 1e211ab5 4e0406a1 17fffe87
+1e305001 1f017ce1 1e22d002 1e2208e7 1e2118e7 17ffff40
 # Sample cloud density and illumination. Erode the edge with a rotated,
 # finer layer whose relative wind follows the signed ocean clock.
-1e204018 1e204039 1e204075 97fffe18
+1e204018 1e204039 1e204075 97fffe26
 1e204056 4e0c045a 1e211003 1f036320 1f03e701
-bd405207 1e381003 1f070060 97fffdf8
+bd405207 1e381003 1f070060 97fffe06
 1e2b1001 1f015800 1e2ed001 1e210800
 # Forward scattering brightens thin edges facing the light.
 1e281001 1f016aba 4e04075a 17ffff87
@@ -190,15 +190,15 @@ bd405207 1e381003 1f070060 97fffdf8
 # Project onto the same deck as the sky. At this distance use a common
 # origin for the reflected rays and omit the highest-frequency wisps.
 1e281003 1e232a83 bd407e05 1e2318a5 2d501e06 1f051800 1f051c21
-1e2fd005 1e250821 914408a6 910040c6 97fffdef
+1e2fd005 1e250821 914408a6 910040c6 97fffdfd
 # Reduce contrast in the reflected cloud to approximate surface roughness.
 4e0c0443 3dc01c85 6e23dca5 4eb6d4a5
 1e291001 1e212840 1e3d4800 1e3f5800
 1e342a94 1e3f5a94 1e340800 1e2c5001 1e210800
-4e040400 4e20ccb6 6e36ded6 1e2042e4 17ffff03
+4e040400 4e20ccb6 6e36ded6 1e2042e4 17ffff11
 # A zero count requests one sky sample along the light itself before dispatch.
 # Its transmission sees exactly the same cloud and wind as the visible disk.
-5280000d 35ffbfc2
+5280000d 35ffc182
 aa1e03ef 1e2703fd 6e0c07f0 1e2043e3 3dc0089c
 bd40a092 1e214252 bd40a89b bd40a494 17ffff43
 # Dim glitter when a veil covers the light. Preserve some diffuse sparkle.
@@ -206,9 +206,9 @@ bd40a605 1e2c9006 1e2b1007 1f069ca5 1e250800 1e370800 17ffff2d
 # While marching, fetch two height/delta pairs for bilinear interpolation.
 # Horizontal differences are already computed for the wrap at the last cell.
 1e300007 1e300028 1e254002 1e254023 1e223800 1e233821 53001ce7 53001d08
-0b0820e8 914d1c0b 8b080d6b 9120016c 2d400d62 2d401584 17fffdb6
+0b0820e8 914d1c0b 8b080d6b 9120016c 2d400d62 2d401584 17fffdc4
 # Carry the shortest waves with the swell. s6 and s7 survive ripple samples.
-1e392ae6 1e3a2a87 aa0503e6 17fffe70
+1e392ae6 1e3a2a87 aa0503e6 17fffe7e
 # At less than two ripple cells per sample, resolve eight small wind waves.
 # Save foam in w8 while evaluating the two groups of four components.
 1f00e499 4e0404c6 4e0404e7 4e040694 1e2602c8
@@ -223,13 +223,13 @@ bd40a605 1e2c9006 1e2b1007 1f069ca5 1e250800 1e370800 17ffff2d
 ad420d62 4e22cc80 4e23cc81 9101816b 7100058c 54fffca1
 # Restore foam and add the projected derivatives to the normal.
 1e270116 6e004002 6e014023 4e22d400 4e23d421
-4e0c0402 4e0c0423 1e222800 1e232821 1e202b39 1e212b5a 17fffe6e
+4e0c0402 4e0c0423 1e222800 1e232821 1e202b39 1e212b5a 17fffe7c
 # bilinear fetch on a coarse level. x6 is the base and w14 the wrap mask.
 # the final column and row repeat the first for interpolation at the edge.
 1e300007 1e300028 1e254002 1e254023
 1e223800 1e233821 0a0e00e7 0a0e0108
 110005cb 1b081d68 8b0810cb 8b0e116c
-ad400d62 ad409584 17fffd84
+ad400d62 ad409584 17fffd92
 # wider than 16 ripple cells per sample. recover the swell coordinates
 # before slope displacement, then align the centers of the 4 by 4 patches.
 4ea21c57 1e3938c6 1e3a38e7 1e2a1005 1e3b1004
@@ -253,9 +253,9 @@ ad400d62 ad409584 17fffd84
 # noise atlas. Advect in the swell direction with the signed simulation time.
 914408a6 910040c6
 1e24f002 1e267003 1e2db004 1e2208c0 1e2308e1 1f0400e0 1f0484c1
-bd405205 1f0204a1 97fffd1c 1e204015
+bd405205 1f0204a1 97fffd2a 1e204015
 1e26b002 1e27f003 1e235004 1e2208e0 1e2308c1 1f0400c0 1f0484e1
-bd405205 1f0200a0 97fffd11
+bd405205 1f0200a0 97fffd1f
 # Break up the persistent sheet. Ease the extra contrast away before
 # switching to the filtered swell levels.
 14000022 1f015415 1e2f9001 1e2b9002 1f010ab5
@@ -266,21 +266,21 @@ bd405205 1f0200a0 97fffd11
 1e213ac2 1e3f5842 1e2a1004 1e243b04 1e3d4884 1e3e0884 1e3f5884
 1e240842 1e370842 1e270063 bd405a04 1e231884 1e20b005
 1e250884 1e220884 1e271003 1e235884 1e242836
-4e0c0600 17fffdf1
+4e0c0600 17fffdff
 # Fine bubbles cluster in narrow filaments at zero crossings of the smaller
 # noise layer. Remove its mean contrast and fade before it aliases.
 1e20c000 1e219001 1f01fc00 1e3d4800 1e281002 1e223800
 1f02fe82 1e3d4842 1e220800 1e201001 17ffffd5
-# +c78 the angular width and incidence are identical for this whole row.
+# +c40 the angular width and incidence are identical for this whole row.
 # cache step * 8 / sqrt(max(down, 1/8)) in v16.s[3].
 6e140450 1e281000 1e314800 1e21c000 1e270143 1e3e0863
-1e201863 6e1c0470 17fffd21
-# +c9c apply u² (3 - 2u) to the shared height, slopes and foam mix.
+1e201863 6e1c0470 17fffd2f
+# +c64 apply u² (3 - 2u) to the shared height, slopes and foam mix.
 1e211000 1e212823 1e233800 1e210821 1e200821 4e040421 d65f03c0
-# +cb8 taper the direct light on unresolved facets. keep at least half
+# +c80 taper the direct light on unresolved facets. keep at least half
 # the local illumination even on the largest two-metre footprints.
 1e261003 1e233a84 1e2a1005 1e2508a5 1e2508a5 1e250884
-1e2c1005 1e255884 1e243be4 4e0c0623 1e240863 6e0c0471 17fffdc8
+1e2c1005 1e255884 1e243be4 4e0c0623 1e240863 6e0c0471 17fffdd6
 # When the camera descends below the top of the tracing slab, start at
 # the lens. A negative first step would sample the ocean behind the eye.
-1e213a14 1e3d4a94 17fffd42
+1e213a14 1e3d4a94 17fffd50

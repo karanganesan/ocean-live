@@ -79,7 +79,7 @@ for(const name of names){
         assert.throws(()=>checkFlow(d.insns.slice(0,-1),loc),/flow leaves section/);
         assert.throws(()=>checkFlow([d.insns.at(-1),...d.insns.slice(1)],loc),/unreachable/);
     }
-    if(name==='draw')assert.equal(d.insns[0xadc/4].branchTarget,0xb2c,'distant wave blend');
+    if(name==='draw')assert.equal(d.insns[0xaa4/4].branchTarget,0xaf4,'distant wave blend');
     assert.equal(d.insns.at(-1).branchKind,['draw','under','plume'].includes(name)?'jmp':'ret');
     listing.push('\n'+path);
     let edge=0;
@@ -89,7 +89,7 @@ for(const name of names){
                op.branchTarget!==targets[name][edge++])
                 throw Error(loc(op.offset)+' unexpected target '+op.branchTarget);
         }else if(op.branchKind==='ret'){
-            const expected=(name==='draw'&&op.offset===0x600)||(name==='under'&&op.offset===0x438)?'x15':'x30';
+            const expected=(name==='draw'&&op.offset===0x5c8)||(name==='under'&&op.offset===0x438)?'x15':'x30';
             assert.equal(op.srcReg,expected,loc(op.offset)+' return register');
         }else assert.equal(op.branchKind,null,loc(op.offset)+' indirect branch');
         for(const reg of op.writesRegs){
@@ -134,9 +134,9 @@ assert.equal(wrongScale,252);
 assert.notEqual(wrongScale,targets.slopes[2]);
 assert.equal(wrongRow,68);
 assert.notEqual(wrongRow,targets.slopes[4]);
-const wrongBlend=0xadc+probe('5400020b').insns[0].branchTarget;
-assert.equal(wrongBlend,2844);
-assert.notEqual(wrongBlend,0xb2c);
+const wrongBlend=0xaa4+probe('5400020b').insns[0].branchTarget;
+assert.equal(wrongBlend,2788);
+assert.notEqual(wrongBlend,0xaf4);
 const wrongLod=0xcc+probe('54fffbc3').insns[0].branchTarget;
 const wrongPitch=0x164+probe('54000241').insns[0].branchTarget;
 assert.equal(wrongLod,68);
