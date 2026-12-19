@@ -29,7 +29,7 @@ twelve draft mistakes were flagged or corroborated with zerolang during developm
 | draw | a later loop branch reached byte 324 instead of 320. |
 | slopes | the crest branch reached byte 252 instead of 248, skipping multiplication by 255 before conversion to bytes. |
 | slopes | the loop returned to byte 68 instead of 72, resetting the row offset. |
-| draw | the distant wave blend jumped four instructions early. the same check in the current layout rejects 2788 and expects 2804. |
+| draw | the distant wave blend jumped four instructions early. the same check in the current layout rejects 2796 and expects 2812. |
 | lod | the new row loop jumped to byte 68 instead of 60, skipping the coordinate write and conversion. |
 | wetmix | the no-impulse path jumped one word past the subtraction for the next pitch step. the original draft landed at byte 420 instead of 416. the same check in the current layout rejects 428 and expects 424. |
 
@@ -52,10 +52,10 @@ the [fixed code](../../src/cloud.hex) reserves x16 for the pointer. the checker 
 after running `./helpers/build.sh test`, find the [wave blend branch](../../src/draw.hex#L239) in the decoded listing.
 
 ```sh
-grep -F 'b.lt 0xaf4' out/decoded.txt
+grep -F 'b.lt 0xafc' out/decoded.txt
 ```
 
-the word `5400028b` at byte `0x0aa4` branches to `0x0af4` (2,804). the [regression check](../tools/check.mjs#L137) decodes the old word `5400020b` at that same offset. its target is `0x0ae4` (2,788). both instructions decode cleanly. comparing the target to the intended address catches the error without running the old word.
+the word `5400028b` at byte `0x0aac` branches to `0x0afc` (2,812). the [regression check](../tools/check.mjs#L137) decodes the old word `5400020b` at that same offset. its target is `0x0aec` (2,796). both instructions decode cleanly. comparing the target to the intended address catches the error without running the old word.
 
 ## macos deployment target
 

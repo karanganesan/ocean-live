@@ -29,10 +29,10 @@ a model trained with one token for each possible 16-bit value could represent ev
 
 seven of the [twelve documented draft mistakes](../helpers/tests/readme.md#what-zerolang-helped-find) involved a branch or call landing in the wrong place. both zerolang decoders accepted the original wave blend instruction. comparing its destination with the [expected target](../src/targets.json) exposed the mistake.
 
-| word at byte `0x0aa4` | destination | effect |
+| word at byte `0x0aac` | destination | effect |
 | --- | --- | --- |
-| `5400020b` | `0x0ae4` | lands four instructions early |
-| `5400028b` | `0x0af4` | reaches the intended blend |
+| `5400020b` | `0x0aec` | lands four instructions early |
+| `5400028b` | `0x0afc` | reaches the intended blend |
 
 run the [checker](../helpers/tools/check.mjs) on the edited routine after each small patch. report the source line, decoded operation, affected registers, memory accesses and any unexpected jumps. let the model correct the hex itself. keep the expected targets independent so a bad edit cannot silently redefine the test.
 

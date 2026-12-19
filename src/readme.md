@@ -83,7 +83,7 @@ when centering, the engine chooses the shorter arc to the original light and add
 
 the apparent cloud deck is 2,048 m above the water. at startup the engine integrates light through 16 layers into a 257 × 257 map. a soft horizon limits stretching, and a rotated finer layer drifts relative to the main deck. the reflection uses the main layer with reduced contrast. stars use a procedural lattice on a stereographic projection. the same projection gives the disk center and the scale corresponding to a radius of 0.00455 radians.
 
-the water body takes the deep color of the palette, lifted slightly on slopes that face the light. green transmission scales with crest height times squared slope and needs the light behind the wave. it vanishes in crest shadow, with the sun behind the camera and looking straight down.
+the water body takes the deep color of the palette, lifted slightly on slopes that face the light. green transmission scales with crest height times the sum of squared slope and foam, and needs the light behind the wave. it vanishes in crest shadow, with the sun behind the camera and looking straight down.
 
 the sky uses a compact approximation of atmospheric scattering. the molecular and aerosol columns have scale heights of 8 km and 1.2 km, following [hillaire’s atmosphere model](https://sebh.github.io/publications/egsr2020.pdf#page=3). the engine estimates extinction along the light direction once per frame. the night palette has its own exposure.
 
