@@ -40,7 +40,7 @@ the build runs the checks, renders a close-up of a breaking crest for the app ic
 | dive | follows a curved path through the moving surface. the wave divides the view between air and water. a thin layer of water refracts the image briefly as it drains off the lens. |
 | underwater | refracts the drifting sky through the underside of the waves. wave curvature and shadows shape light shafts. bubbles rise at different speeds through the same three-dimensional space. |
 | ocean | combines two 256 × 256 wave fields with 1,024 traveling components and eight short wind ripples. gravity and surface tension set their speeds. |
-| water and foam | traces the moving surface, reflects sky and clouds, and adds sun glitter, crest shadows and blue-green light through the crests. whitecaps retain two seconds of history, break into fine streaks and throw spray above the highest crests. |
+| water and foam | traces the moving surface, reflects sky and clouds, and adds sun glitter and crest shadows. unbroken swell keeps its deep blue. only steep or breaking crests with the light behind them let a little green through. whitecaps retain two seconds of history, break into fine streaks and throw spray above the highest crests. |
 | distance and detail | adapts sampling to the camera. small ripples and foam fade together, then distant waves blend into half-metre and two-metre averages. a larger pattern breaks up visible repeats from above. |
 | sky | eases through twilight in either direction. light scatters through air and haze. drifting clouds use lighting calculated through 16 layers at startup and cast moving shadows on the sun and moon. |
 | moon | projects the near side from [nasa’s lunar map](https://science.nasa.gov/svs/cgi-moon-kit/) with six detail levels, a moving shadow boundary and faint earthshine. the phase changes the halo and the reflection on the water. |
@@ -110,9 +110,9 @@ explore [ideas for future versions](docs/ideas.md), including free underwater ex
 
 ## what zerolang checked
 
-a jump can be valid arm64 and still land in the wrong place. in an early version of [the distant wave blend](src/draw.hex#L239), one jump landed at byte 2,844 instead of 2,860. that put it four instructions early. zerolang decoded the destination and the build caught the mismatch against [the expected offsets](src/targets.json).
+a jump can be valid arm64 and still land in the wrong place. in an early version of [the distant wave blend](src/draw.hex#L239), one jump landed four instructions early. in the current layout that is byte 2,796 instead of 2,812. zerolang decoded the destination and the build caught the mismatch against [the expected offsets](src/targets.json).
 
-1. [the build](helpers/tools/check.mjs) packs the hex words into bytes. two independent [zerolang decoders](https://github.com/vercel-labs/zerolang/blob/76dd636aca9b0675f4dec64482f0ae404f23a678/src/verify/cross-check-arm64.ts) must agree on the boundaries, lengths, instruction classes and registers of all 4,114 instructions across 40 routines.
+1. [the build](helpers/tools/check.mjs) packs the hex words into bytes. two independent [zerolang decoders](https://github.com/vercel-labs/zerolang/blob/76dd636aca9b0675f4dec64482f0ae404f23a678/src/verify/cross-check-arm64.ts) must agree on the boundaries, lengths, instruction classes and registers of all 4,102 instructions across 40 routines.
 2. ocean live checks all 238 direct branch destinations, traces the paths through each routine and checks which registers instructions overwrite or use for memory writes.
 3. [a separate check](helpers/tools/verify_image.py) reads the linked mac binaries back and compares the bytes with the source. native tests then exercise the moving waves, dive and audio.
 
